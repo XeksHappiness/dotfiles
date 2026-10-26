@@ -37,23 +37,26 @@ if command -v tv &> /dev/null; then
 	eval "$(tv init zsh)"
 fi
 
-# Source plugin manager based on: https://github.com/mattmc3/zsh_unplugged
-source "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/plugin-manager.zsh"
+# Clone and source zflex plugin manager
+if [[ ! -d "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/zflex/" ]]; then
+	git clone --depth=1 https://github.com/XeksHappiness/zflex "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/zflex/"
+	source "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/zflex/zflex.plugin.zsh"
+else
+	source "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/zflex/zflex.plugin.zsh"
+fi
 
 # Clone plugins
-plugin-clone 'zsh-users/zsh-completions' \
+zflex 'zsh-users/zsh-completions' \
 	'zsh-users/zsh-autosuggestions' \
 	'zdharma-continuum/fast-syntax-highlighting' \
-	'xeks4237/zshgod'
-
-# Run simple zcompile/zrecompile of basic parts of plugins
-plugin-compile
+	'XeksHappiness/zshgod'
 
 # Source plugins accordingly
-plugin-source 'zsh-completions' 'zsh-autosuggestions'
-plugin-source 'fast-syntax-highlighting' && fast-theme --quiet "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/fsh_custom-theme.ini"
+zflex source 'zsh-users/zsh-completions' 'zsh-users/zsh-autosuggestions'
+zflex source 'zdharma-continuum/fast-syntax-highlighting' && \
+	fast-theme --quiet "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/fsh_custom-theme.ini"
 # My own plugin, btw :3
-plugin-source 'zshgod' && prompt zshgod --theme=flat --min-exectime=5
+zflex source 'XeksHappiness/zshgod' && prompt zshgod --theme=flat --min-exectime=5
 
 # [ Shell options ]
 # NOTE: Yes I love zsh enough to ACTUALLY read ALL zsh manpages fully
