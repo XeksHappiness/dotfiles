@@ -37,12 +37,12 @@ if command -v tv &> /dev/null; then
 	eval "$(tv init zsh)"
 fi
 
-# Clone and source zflex plugin manager
+# Bootstrap zflex plugin manager
 if [[ ! -d "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/zflex/" ]]; then
-	git clone --depth=1 https://github.com/XeksHappiness/zflex "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/zflex/"
-	source "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/zflex/zflex.plugin.zsh"
+	git clone --depth=1 https://github.com/XeksHappiness/zflex "${XDG_DATA_HOME:-$HOME/.local/share/}/zflex/"
+	source "${XDG_DATA_HOME:-$HOME/.local/share/}/zflex/zflex.plugin.zsh"
 else
-	source "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/zflex/zflex.plugin.zsh"
+	source "${XDG_DATA_HOME:-$HOME/.local/share/}/zflex/zflex.plugin.zsh"
 fi
 
 # Clone plugins
