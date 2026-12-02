@@ -38,8 +38,8 @@ if command -v tv &> /dev/null; then
 fi
 
 # Bootstrap zflex plugin manager
-if [[ ! -d "${ZDOTDIR:-${XDG_CONFIG_HOME:-$HOME/.config/}/zsh/}/zflex/" ]]; then
-	git clone --depth=1 https://github.com/XeksHappiness/zflex "${XDG_DATA_HOME:-$HOME/.local/share/}/zflex/"
+if [[ ! -d "${XDG_DATA_HOME:-$HOME/.local/share/}/zflex/" ]]; then
+	git clone --depth=1 'https://github.com/XeksHappiness/zflex' "${XDG_DATA_HOME:-$HOME/.local/share/}/zflex/"
 	source "${XDG_DATA_HOME:-$HOME/.local/share/}/zflex/zflex.plugin.zsh"
 else
 	source "${XDG_DATA_HOME:-$HOME/.local/share/}/zflex/zflex.plugin.zsh"
@@ -50,6 +50,9 @@ zflex 'zsh-users/zsh-completions' \
 	'zsh-users/zsh-autosuggestions' \
 	'zdharma-continuum/fast-syntax-highlighting' \
 	'XeksHappiness/zshgod'
+
+# Update plugins
+zflex update -y &> /dev/null
 
 # Source plugins accordingly
 zflex source 'zsh-users/zsh-completions' 'zsh-users/zsh-autosuggestions'
