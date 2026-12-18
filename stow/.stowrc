@@ -2,3 +2,4 @@
 --adopt
 --dir=$HOME/.dotfiles/
 --target=$HOME
+--restow
